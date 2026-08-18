@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños, Mi Amor ❤️</title>
+  <!-- Google Fonts & Canvas Confetti -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@300;400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #ffeef2 0%, #ffd6e0 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --primary-color: #e63946;
+      --accent-color: #ff758f;
+      --retro-color: #590d22;
+      --text-main: #333333;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animación de pétalos/flores flotantes */
+    .flower-particle {
+      position: fixed;
+      top: -10%;
+      pointer-events: none;
+      z-index: 999;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.2;
+      }
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+      padding: 2.5rem 1.2rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Pantalla 1: Bloqueo */
+    #lock-screen {
+      text-align: center;
+      background: var(--card-bg);
+      padding: 2.5rem 1.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(255, 117, 143, 0.2);
+      margin-top: 15vh;
+      backdrop-filter: blur(8px);
+    }
+
+    .heart-icon {
+      font-size: 3rem;
+      animation: pulse 1.5s infinite;
+      display: inline-block;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    input[type="text"] {
+      width: 80%;
+      max-width: 280px;
+      padding: 0.8rem 1rem;
+      border: 2px solid var(--accent-color);
+      border-radius: 25px;
+      font-size: 1rem;
+      outline: none;
+      text-align: center;
+      margin: 1.2rem 0;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      box-shadow: 0 0 10px rgba(230, 57, 70, 0.3);
+    }
+
+    button {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    button:hover {
+      background: #d62828;
+      transform: scale(1.05);
+    }
+
+    .btn-secondary {
+      background: var(--retro-color);
+    }
+
+    .btn-secondary:hover {
+      background: #38040e;
+    }
+
+    /* Pantalla 2: Vista Principal */
+    #main-content {
+      display: none;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 2.3rem;
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #666;
+    }
+
+    /* Galería */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .polaroid {
+      background: white;
+      padding: 12px 12px 20px 12px;
+      border-radius: 8px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(-1deg);
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .polaroid span {
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      display: block;
+      margin-top: 10px;
+      color: #444;
+    }
+
+    /* Carta */
+    .letter-card {
+      background: var(--card-bg);
+      padding: 2.5rem 2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      border-left: 5px solid var(--accent-color);
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    .letter-card p {
+      margin-bottom: 1.2rem;
+    }
+
+    .signature {
+      font-family: 'Caveat', cursive;
+      font-size: 1.8rem;
+      color: var(--primary-color);
+      text-align: right;
+      margin-top: 1.5rem;
+    }
+
+    /* Botones de acción */
+    .actions-box {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+
+    /* Pantalla 3: Minijuego Retro */
+    #game-screen {
+      display: none;
+      animation: fadeIn 0.8s ease forwards;
+      text-align: center;
+    }
+
+    .game-card {
+      background: #1a1a2e;
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      border: 4px solid #ff758f;
+      color: #fff;
+    }
+
+    .retro-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 1rem;
+      color: #ff758f;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .retro-score {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.75rem;
+      margin-bottom: 10px;
+      color: #ffd166;
+    }
+
+    #gameCanvas {
+      background: #16213e;
+      border: 3px solid #e94560;
+      border-radius: 8px;
+      max-width: 100%;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Controles en móvil */
+    .d-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 50px);
+      gap: 8px;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    .d-pad button {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;  
+      padding: 12px;
+      border-radius: 8px;
+      background: #0f3460;
+      font-size: 1.2rem;
+    }
+
+    .d-pad button:hover {
+      background: #e94560;
+    }
+
+    /* Modal de victoria */
+    #reward-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      max-width: 450px;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Estilo para el botón Ver más */
+.btn-more {
+  background: #a4133c;
+}
+.btn-more:hover {
+  background: #800f2f;
+}
+
+/* Estilos de la ventana emergente / Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: white;
+  padding: 2.2rem 1.8rem;
+  border-radius: 18px;
+  max-width: 600px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.modal-scrollable {
+  max-height: 75vh;
+  overflow-y: auto;
+  padding-right: 8px;
+  text-align: left;
+}
+
+.modal-scrollable::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-scrollable::-webkit-scrollbar-thumb {
+  background: var(--accent-color, #ff758f);
+  border-radius: 10px;
+}
+
+.modal-scrollable p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 1.2rem;
+}
+
+.section-separator {
+  font-weight: 600;
+  color: var(--primary-color, #e63946);
+  margin: 1.5rem 0 0.8rem 0;
+  font-size: 1.1rem;
+  border-bottom: 2px dashed var(--accent-color, #ff758f);
+  padding-bottom: 4px;
+  display: inline-block;
+}
+
+.close-btn {
+  display: block;
+  width: 100%;
+  margin-top: 1.5rem;
+  background: var(--primary-color, #e63946);
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Pantalla 1: Bloqueo -->
+    <section id="lock-screen">
+      <div class="heart-icon">🌸</div>
+      <h2 style="margin-top: 10px; color: var(--primary-color);">Tengo una sorpresa para ti</h2>
+      <p style="color: #666; font-size: 0.95rem; margin-top: 5px;">
+        Ingresa nuestra palabra especial ¡pista! primer apodo 🥰:
+      </p>
+      <input type="text" id="passcode" placeholder="Escribe aquí..." autofocus />
+      <br>
+      <button onclick="unlockGift()">Abrir detalle</button>
+      <p id="error-msg" style="color: red; font-size: 0.85rem; margin-top: 10px; display: none;">
+        Palabra incorrecta, intenta de nuevo amor ❤️
+      </p>
+    </section>
+
+    <!-- Pantalla 2: Vista Principal -->
+    <main id="main-content">
+      <header>
+        <h1>¡Feliz Cumpleaños, Mi Reina! 👑👸✨</h1>
+        <p>Un pequeño detalle programado con todo mi corazón. 💖</p>
+      </header>
+
+      <section class="gallery">
+        <div class="polaroid">
+          <img src="./img/foto1.jpeg" alt="Recuerdo 1">
+          <span>Nuestra primera salida 💘</span>
+        </div>
+        <div class="polaroid">
+          <img src="./img/foto2.jpeg" alt="Recuerdo 2">
+          <span>Mi mujer Hermosa 🥰</span>
+        </div>
+        <div class="polaroid">
+          <img src="./img/foto3.jpeg" alt="Recuerdo 3">
+          <span>Momento especial y mi felicidad 😍</span>
+        </div>
+      </section>
+
+      <section class="letter-card">
+        <p><strong>Para la mujer más increíble:</strong></p>
+        <p>
+          Hoy celebro no solo el día en que naciste, sino también la suerte tan grande que tengo de compartir la vida contigo mi reina. Eres una mujer maravillosa, inteligente, dulce y llena de alegria.
+        </p>
+        <p>
+          Gracias por cada momento, por cada risa y por hacer que todo sea mejor con tu presencia mi amor. Deseo que este nuevo año esté lleno de metas cumplidas, alegrías y momentos inolvidables juntos.
+        </p>
+        <p>
+          Te amo demasiado con todo mi corazón y mi alma, espero que disfrutes este día al máximo 👑💖.
+        </p>
+        <div class="signature">Con todo mi amor, hoy, mañana y siempre ❤️</div>
+      </section>
+
+      <!-- Botones de Acción -->
+      <div class="actions-box">
+        <button onclick="triggerFiesta()">¡Celebrar tu día! 🎉</button>
+        <button class="btn-secondary" onclick="openMiniGame()">🎮 Jugar Minijuego</button>
+        <button class="btn-more" onclick="openMoreMessage()">💌 Ver más</button>
+      </div>
+    </main>
+
+    <!-- Pantalla 3: Minijuego 2D -->
+    <section id="game-screen">
+      <div class="game-card">
+        <h2 class="retro-title">Misión: Atrapa los Recuerdos</h2>
+        <div class="retro-score" id="score-display">RECUERDOS: 0 / 5</div>
+        
+        <canvas id="gameCanvas" width="400" height="300"></canvas>
+
+        <!-- Controles móviles -->
+        <div class="d-pad">
+          <div></div>
+          <button onclick="movePlayer(0, -1)">▲</button>
+          <div></div>
+          <button onclick="movePlayer(-1, 0)">◀</button>
+          <button onclick="movePlayer(0, 1)">▼</button>
+          <button onclick="movePlayer(1, 0)">▶</button>
+        </div>
+
+        <button style="margin-top: 15px; background: #444;" onclick="backToMain()">← Volver a la Carta</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal Desbloqueable -->
+  <div id="reward-modal">
+    <div class="modal-content">
+      <h3 style="color: var(--primary-color); font-size: 1.4rem; margin-bottom: 10px;">¡Misión Cumplida! 🏆</h3>
+      <p style="color: #444; line-height: 1.6; margin-bottom: 15px;">
+        Recolectaste todos nuestros recuerdos. Eres el mejor regalo que me ha dado la vida 💞. 
+        <br><br>
+        <strong>Premio especial:</strong> Vale para una comida o lo que quiera mi amor y un abrazo gigante infinito. Te amo. ❤️
+      </p>
+      <button onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const SECRET_KEY = "mi peloncita"; 
+
+    function unlockGift() {
+      const input = document.getElementById("passcode").value.trim().toLowerCase();
+      const error = document.getElementById("error-msg");
+
+      if (input === SECRET_KEY.toLowerCase() || input === "1234") {
+        document.getElementById("lock-screen").style.display = "none";
+        document.getElementById("main-content").style.display = "block";
+        triggerFiesta();
+        startFloatingFlowers();
+      } else {
+        error.style.display = "block";
+      }
+    }
+
+    function triggerFiesta() {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    }
+
+    /* Partículas de Flores */
+    const flowerIcons = ['🌸', '🌺', '🌷', '✨', '💖'];
+    function startFloatingFlowers() {
+      setInterval(() => {
+        const flower = document.createElement('div');
+        flower.classList.add('flower-particle');
+        flower.innerText = flowerIcons[Math.floor(Math.random() * flowerIcons.length)];
+        flower.style.left = Math.random() * 100 + 'vw';
+        flower.style.animationDuration = (Math.random() * 3 + 4) + 's';
+        flower.style.fontSize = (Math.random() * 10 + 15) + 'px';
+        document.body.appendChild(flower);
+        setTimeout(() => flower.remove(), 7000);
+      }, 400);
+    }
+
+    /* --- LÓGICA DEL MINIJUEGO 2D (Canvas) --- */
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    let gameLoopId;
+    let score = 0;
+    const TARGET_SCORE = 5;
+
+    // Estado del Jugador
+    const player = {
+      x: 185,
+      y: 135,
+      size: 26,
+      speed: 15,
+      icon: "👸" // Personaje inspirado en ella
+    };
+
+    // Ítems a recolectar (recuerdos / cartas)
+    let items = [];
+    const itemIcons = ["💌", "📸", "💐", "🎁", "✨"];
+
+    function spawnItem() {
+      const padding = 30;
+      const x = Math.floor(Math.random() * (canvas.width - padding * 2)) + padding;
+      const y = Math.floor(Math.random() * (canvas.height - padding * 2)) + padding;
+      const icon = itemIcons[score % itemIcons.length];
+      items = [{ x, y, size: 24, icon }];
+    }
+
+    function openMiniGame() {
+      document.getElementById("main-content").style.display = "none";
+      document.getElementById("game-screen").style.display = "block";
+      resetGame();
+    }
+
+    function backToMain() {
+      cancelAnimationFrame(gameLoopId);
+      document.getElementById("game-screen").style.display = "none";
+      document.getElementById("main-content").style.display = "block";
+    }
+
+    function resetGame() {
+      score = 0;
+      player.x = canvas.width / 2 - 13;
+      player.y = canvas.height / 2 - 13;
+      document.getElementById("score-display").innerText = `RECUERDOS: ${score} / ${TARGET_SCORE}`;
+      spawnItem();
+      cancelAnimationFrame(gameLoopId);
+      gameLoop();
+    }
+
+    function movePlayer(dx, dy) {
+      player.x = Math.max(0, Math.min(canvas.width - player.size, player.x + dx * player.speed));
+      player.y = Math.max(0, Math.min(canvas.height - player.size, player.y + dy * player.speed));
+      checkCollision();
+    }
+
+    // Soporte para flechas del teclado / WASD
+    window.addEventListener("keydown", (e) => {
+      if (document.getElementById("game-screen").style.display !== "block") return;
+      if (e.key === "ArrowUp" || e.key === "w") movePlayer(0, -1);
+      if (e.key === "ArrowDown" || e.key === "s") movePlayer(0, 1);
+      if (e.key === "ArrowLeft" || e.key === "a") movePlayer(-1, 0);
+      if (e.key === "ArrowRight" || e.key === "d") movePlayer(1, 0);
+    });
+
+    function checkCollision() {
+      items.forEach((item) => {
+        const dist = Math.hypot((player.x + 13) - item.x, (player.y + 13) - item.y);
+        if (dist < 25) {
+          score++;
+          document.getElementById("score-display").innerText = `RECUERDOS: ${score} / ${TARGET_SCORE}`;
+          confetti({ particleCount: 25, spread: 40, origin: { y: 0.5 } });
+          
+          if (score >= TARGET_SCORE) {
+            winGame();
+          } else {
+            spawnItem();
+          }
+        }
+      });
+    }
+
+    function winGame() {
+      cancelAnimationFrame(gameLoopId);
+      confetti({ particleCount: 150, spread: 100, origin: { y: 0.5 } });
+      document.getElementById("reward-modal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("reward-modal").style.display = "none";
+      backToMain();
+    }
+
+    function gameLoop() {
+      // Limpiar pantalla
+      ctx.fillStyle = "#16213e";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Cuadrícula decorativa estilo retro
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 25) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < canvas.height; y += 25) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+
+      // Dibujar Ítems
+      items.forEach(item => {
+        ctx.font = "20px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(item.icon, item.x, item.y);
+      });
+
+      // Dibujar Personaje
+      ctx.font = "24px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(player.icon, player.x + 13, player.y + 13);
+
+      gameLoopId = requestAnimationFrame(gameLoop);
+    }
+
+    function openMoreMessage() {
+  document.getElementById("more-modal").style.display = "flex";
+  if (typeof confetti === "function") {
+    confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+  }
+}
+
+function closeMoreMessage() {
+  document.getElementById("more-modal").style.display = "none";
+}
+
+  </script>
+
+  <!-- Modal de "Ver más" -->
+<div id="more-modal" class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-scrollable">
+      <h3 style="color: var(--primary-color, #e63946); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">
+        Para Mi Princesa Hermosa 👸🏻💖
+      </h3>
+      
+      <p>
+        Feliz cumpleaños, mi amor. Hoy celebro su vida, su presencia y la dicha inmensa de tenerla a mi lado y en mi vida. Quería recordarte lo increíble y maravillosa mujer que eres. Admiro infinitamente el corazón tan lindo que tienes mi reina, tu fuerza, tu inteligencia y esa luz y esa forma de ser tan suya mi vida que transforma cualquier lugar en un espacio lleno de felicidad estando a su lado. Tienes una magia especial para hacer mejor la vida de quienes te rodeamos y quien no lo sabe ver es que no sabe apreciar lo linda que es mi amor, y cada día a tu lado me reafirma lo afortunado que soy de compartir este camino contigo mi niña hermosa.
+      </p>
+      
+      <p>
+        Desde que forma parte de mi día a día, todo cobró un sentido mucho más profundo y maravilloso. Se ha convertido en mi refugio, en mi tranquilidad y en mi persona favorita del mundo y vida entera para compartir desde los momentos más sencillos hasta los sueños más grandes. Eres indispensable en mi vida y la razón de mis sonrisas más sinceras. No hay un solo día en el que no me sienta agradecido por tu existencia y de estar a su lado mi amor por la manera tan bonita e incondicional en la que me acompaña y amas mi reina hermosa👸🏻💖
+      </p>
+
+      <p>
+        El amor que siento por usted es enorme, leal y crece con cada gesto, con cada risa y con cada mirada. Mi amor por usted mi niña no tiene límites. Deseo de todo corazón que este nuevo año que empiezas te devuelva multiplicado todo el amor, la alegría y la paz que le entregas al mundo y a mí y merece alcanzar cada una de sus metas, celebrar cada uno de sus logros y sentirse siempre tan amada, cuidada y valorada como realmente lo merece mi peloncita preciosa 🥰💘. Feliz cumpleaños, mi vida y gracias por ser tal como eres y por hacerme tan feliz. TE AMO MUCHO MI AMOR 🥰👸🏻💖
+      </p>
+
+    <button class="close-btn" onclick="closeMoreMessage()">Cerrar con amor ❤️</button>
+  </div>
+</div>
+
+</body>
+</html>
