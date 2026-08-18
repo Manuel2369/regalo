@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@300;400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <!-- Ícono de corazón/flor para la pestaña del navegador -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <style>
@@ -377,6 +379,32 @@
   background: var(--primary-color, #e63946);
 }
 
+/* Botón flotante de música siempre visible en la esquina */
+.music-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 99999;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid var(--accent-color, #ff758f);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 1.3rem;
+  display: flex; /* Ahora está visible por defecto */
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+  touch-action: manipulation;
+}
+
+.music-btn:hover {
+  transform: scale(1.1);
+  background: #ffffff;
+}
+
   </style>
 </head>
 <body>
@@ -489,6 +517,7 @@
         document.getElementById("main-content").style.display = "block";
         triggerFiesta();
         startFloatingFlowers();
+        playBackgroundMusic();
       } else {
         error.style.display = "block";
       }
@@ -659,6 +688,40 @@ function closeMoreMessage() {
   document.getElementById("more-modal").style.display = "none";
 }
 
+const audio = document.getElementById("bg-music");
+const musicBtn = document.getElementById("music-toggle");
+
+function playBackgroundMusic() {
+  const audio = document.getElementById("bg-music");
+  const musicBtn = document.getElementById("music-toggle");
+  
+  if (!audio) return;
+  audio.volume = 0.6;
+  audio.play().catch(err => {
+    console.warn("Autoplay bloqueado por el navegador:", err);
+    if (musicBtn) musicBtn.innerText = "🔇";
+  });
+}
+
+function toggleMusic() {
+  const audio = document.getElementById("bg-music");
+  const musicBtn = document.getElementById("music-toggle");
+
+  if (!audio) {
+    console.error("No se encontró el elemento <audio id='bg-music'>");
+    return;
+  }
+
+  if (audio.paused) {
+    audio.play().then(() => {
+      if (musicBtn) musicBtn.innerText = "🎵";
+    }).catch(err => console.log("Error al reproducir audio:", err));
+  } else {
+    audio.pause();
+    if (musicBtn) musicBtn.innerText = "🔇";
+  }
+}
+
   </script>
 
   <!-- Modal de "Ver más" -->
@@ -684,6 +747,15 @@ function closeMoreMessage() {
     <button class="close-btn" onclick="closeMoreMessage()">Cerrar con amor ❤️</button>
   </div>
 </div>
+</div>
+
+<!-- Elemento de Audio en Bucle -->
+<audio id="bg-music" loop preload="auto">
+  <source src="./cancion.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Botón Flotante con estilos forzados -->
+<button id="music-toggle" onclick="toggleMusic()" style="position: fixed !important; top: 15px !important; right: 15px !important; z-index: 2147483647 !important; width: 50px !important; height: 50px !important; min-width: 50px !important; min-height: 50px !important; border-radius: 50% !important; background: #ffffff !important; border: 2px solid #ff758f !important; font-size: 22px !important; line-height: 1 !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; box-shadow: 0 4px 15px rgba(0,0,0,0.3) !important; padding: 0 !important; margin: 0 !important; visibility: visible !important; opacity: 1 !important;">🎵</button>
 
 </body>
 </html>
