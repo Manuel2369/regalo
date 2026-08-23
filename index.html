@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@300;400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
   <!-- Ícono de corazón/flor para la pestaña del navegador -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <style>
@@ -63,17 +63,6 @@
       padding: 2.5rem 1.2rem;
       position: relative;
       z-index: 10;
-    }
-
-    /* Pantalla 1: Bloqueo */
-    #lock-screen {
-      text-align: center;
-      background: var(--card-bg);
-      padding: 2.5rem 1.5rem;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(255, 117, 143, 0.2);
-      margin-top: 15vh;
-      backdrop-filter: blur(8px);
     }
 
     .heart-icon {
@@ -288,8 +277,16 @@
       background: #e94560;
     }
 
-    /* Modal de victoria */
-    #reward-modal {
+    /* Estilo para el botón Ver más */
+    .btn-more {
+      background: #a4133c;
+    }
+    .btn-more:hover {
+      background: #800f2f;
+    }
+
+    /* Estilos de la ventana emergente / Modal */
+    .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
@@ -297,125 +294,130 @@
       z-index: 1000;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 1.2rem;
+      backdrop-filter: blur(4px);
     }
 
     .modal-content {
       background: white;
-      padding: 2rem;
-      border-radius: 16px;
-      max-width: 450px;
-      text-align: center;
+      padding: 2.2rem 1.8rem;
+      border-radius: 18px;
+      max-width: 600px;
+      width: 100%;
       position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
     }
 
-    /* Estilo para el botón Ver más */
-.btn-more {
-  background: #a4133c;
-}
-.btn-more:hover {
-  background: #800f2f;
-}
+    .modal-scrollable {
+      max-height: 75vh;
+      overflow-y: auto;
+      padding-right: 8px;
+      text-align: left;
+    }
 
-/* Estilos de la ventana emergente / Modal */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.75);
-  z-index: 1000;
-  align-items: center;
-  justify-content: center;
-  padding: 1.2rem;
-  backdrop-filter: blur(4px);
-}
+    .modal-scrollable::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-scrollable::-webkit-scrollbar-thumb {
+      background: var(--accent-color, #ff758f);
+      border-radius: 10px;
+    }
 
-.modal-content {
-  background: white;
-  padding: 2.2rem 1.8rem;
-  border-radius: 18px;
-  max-width: 600px;
-  width: 100%;
-  position: relative;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-}
+    .modal-scrollable p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #444;
+      margin-bottom: 1.2rem;
+    }
 
-.modal-scrollable {
-  max-height: 75vh;
-  overflow-y: auto;
-  padding-right: 8px;
-  text-align: left;
-}
+    .close-btn {
+      display: block;
+      width: 100%;
+      margin-top: 1.5rem;
+      background: var(--primary-color, #e63946);
+    }
 
-.modal-scrollable::-webkit-scrollbar {
-  width: 6px;
-}
-.modal-scrollable::-webkit-scrollbar-thumb {
-  background: var(--accent-color, #ff758f);
-  border-radius: 10px;
-}
+    /* Tarjetas centradas */
+    .center-card {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2.5rem 1.8rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(255, 117, 143, 0.2);
+      max-width: 480px;
+      margin: 12vh auto 0 auto;
+      backdrop-filter: blur(8px);
+    }
 
-.modal-scrollable p {
-  font-size: 0.95rem;
-  line-height: 1.8;
-  color: #444;
-  margin-bottom: 1.2rem;
-}
+    .countdown-timer {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 1.5rem 0;
+    }
 
-.section-separator {
-  font-weight: 600;
-  color: var(--primary-color, #e63946);
-  margin: 1.5rem 0 0.8rem 0;
-  font-size: 1.1rem;
-  border-bottom: 2px dashed var(--accent-color, #ff758f);
-  padding-bottom: 4px;
-  display: inline-block;
-}
+    .time-box {
+      background: white;
+      border: 2px solid var(--accent-color, #ff758f);
+      border-radius: 12px;
+      padding: 10px;
+      min-width: 65px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
 
-.close-btn {
-  display: block;
-  width: 100%;
-  margin-top: 1.5rem;
-  background: var(--primary-color, #e63946);
-}
+    .time-box .num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary-color, #e63946);
+      display: block;
+    }
 
-/* Botón flotante de música siempre visible en la esquina */
-.music-btn {
-  position: fixed;
-  top: 18px;
-  right: 18px;
-  z-index: 99999;
-  background: rgba(255, 255, 255, 0.9);
-  border: 2px solid var(--accent-color, #ff758f);
-  border-radius: 50%;
-  width: 48px;
-  height: 48px;
-  font-size: 1.3rem;
-  display: flex; /* Ahora está visible por defecto */
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-  cursor: pointer;
-  transition: transform 0.2s ease, background 0.3s ease;
-  touch-action: manipulation;
-}
-
-.music-btn:hover {
-  transform: scale(1.1);
-  background: #ffffff;
-}
-
+    .time-box .label {
+      font-size: 0.75rem;
+      color: #666;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <!-- Pantalla 1: Bloqueo -->
-    <section id="lock-screen">
+
+    <!-- 1. PANTALLA CONTADOR -->
+    <section id="countdown-screen" class="center-card">
+      <div class="heart-icon">⏳</div>
+      <h2 style="color: #e63946; margin-top: 10px; font-size: 1.5rem;">Falta poco para tu día especial...</h2>
+      <p style="color: #666; font-size: 0.95rem; margin-top: 5px;">Tu sorpresa se desbloqueará en:</p>
+      
+      <div class="countdown-timer">
+        <div class="time-box">
+          <span class="num" id="days">00</span>
+          <span class="label">Días</span>
+        </div>
+        <div class="time-box">
+          <span class="num" id="hours">00</span>
+          <span class="label">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="num" id="minutes">00</span>
+          <span class="label">Min</span>
+        </div>
+        <div class="time-box">
+          <span class="num" id="seconds">00</span>
+          <span class="label">Seg</span>
+        </div>
+      </div>
+      
+      <p style="color: #888; font-size: 0.85rem; font-style: italic;">¡Prepárate para tu sorpresa mi reina! 👸🏻💖</p>
+    </section>
+
+    <!-- 2. PANTALLA CLAVE -->
+    <section id="lock-screen" class="center-card" style="display: none;">
       <div class="heart-icon">🌸</div>
-      <h2 style="margin-top: 10px; color: var(--primary-color);">Tengo una sorpresa para ti</h2>
+      <h2 style="color: #e63946; margin-top: 10px; font-size: 1.5rem;">Tengo una sorpresa para ti</h2>
       <p style="color: #666; font-size: 0.95rem; margin-top: 5px;">
-        Ingresa nuestra palabra especial ¡pista! primer apodo 🥰:
+        Ingresa nuestra palabra especial ¡pista! Nuestro primer apodo 🥰:
       </p>
       <input type="text" id="passcode" placeholder="Escribe aquí..." autofocus />
       <br>
@@ -425,7 +427,7 @@
       </p>
     </section>
 
-    <!-- Pantalla 2: Vista Principal -->
+    <!-- 3. VISTA PRINCIPAL (ÚNICA) -->
     <main id="main-content">
       <header>
         <h1>¡Feliz Cumpleaños, Mi Reina! 👑👸✨</h1>
@@ -469,7 +471,7 @@
       </div>
     </main>
 
-    <!-- Pantalla 3: Minijuego 2D -->
+    <!-- 4. PANTALLA MINIJUEGO -->
     <section id="game-screen">
       <div class="game-card">
         <h2 class="retro-title">Misión: Atrapa los Recuerdos</h2>
@@ -477,7 +479,6 @@
         
         <canvas id="gameCanvas" width="400" height="300"></canvas>
 
-        <!-- Controles móviles -->
         <div class="d-pad">
           <div></div>
           <button onclick="movePlayer(0, -1)">▲</button>
@@ -490,10 +491,11 @@
         <button style="margin-top: 15px; background: #444;" onclick="backToMain()">← Volver a la Carta</button>
       </div>
     </section>
+
   </div>
 
-  <!-- Modal Desbloqueable -->
-  <div id="reward-modal">
+  <!-- Modal Desbloqueable de Victoria Minijuego -->
+  <div id="reward-modal" class="modal-overlay">
     <div class="modal-content">
       <h3 style="color: var(--primary-color); font-size: 1.4rem; margin-bottom: 10px;">¡Misión Cumplida! 🏆</h3>
       <p style="color: #444; line-height: 1.6; margin-bottom: 15px;">
@@ -505,33 +507,128 @@
     </div>
   </div>
 
+  <!-- Modal de "Ver más" -->
+  <div id="more-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-scrollable">
+        <h3 style="color: var(--primary-color, #e63946); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">
+          Para Mi Princesa Hermosa 👸🏻💖
+        </h3>
+        
+        <p>
+          Feliz cumpleaños, mi amor. Hoy celebro su vida, su presencia y la dicha inmensa de tenerla a mi lado y en mi vida. Quería recordarte lo increíble y maravillosa mujer que eres. Admiro infinitamente el corazón tan lindo que tienes mi reina, tu fuerza, tu inteligencia y esa luz y esa forma de ser tan suya mi vida que transforma cualquier lugar en un espacio lleno de felicidad estando a su lado. Tienes una magia especial para hacer mejor la vida de quienes te rodeamos y quien no lo sabe ver es que no sabe apreciar lo linda que es mi amor, y cada día a tu lado me reafirma lo afortunado que soy de compartir este camino contigo mi niña hermosa.
+        </p>
+        
+        <p>
+          Desde que forma parte de mi día a día, todo cobró un sentido mucho más profundo y maravilloso. Se ha convertido en mi refugio, en mi tranquilidad y en mi persona favorita del mundo y vida entera para compartir desde los momentos más sencillos hasta los sueños más grandes. Eres indispensable en mi vida y la razón de mis sonrisas más sinceras. No hay un solo día en el que no me sienta agradecido por tu existencia y de estar a su lado mi amor por la manera tan bonita e incondicional en la que me acompaña y amas mi reina hermosa👸🏻💖
+        </p>
+
+        <p>
+          El amor que siento por usted es enorme, leal y crece con cada gesto, con cada risa y con cada mirada. Mi amor por usted mi niña no tiene límites. Deseo de todo corazón que este nuevo año que empiezas te devuelva multiplicado todo el amor, la alegría y la paz que le entregas al mundo y a mí y merece alcanzar cada una de sus metas, celebrar cada uno de sus logros y sentirse siempre tan amada, cuidada y valorada como realmente lo merece mi peloncita preciosa 🥰💘. Feliz cumpleaños, mi vida y gracias por ser tal como eres y por hacerme tan feliz. TE AMO MUCHO MI AMOR 🥰👸🏻💖
+        </p>
+
+        <button class="close-btn" onclick="closeMoreMessage()">Cerrar con amor ❤️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Elemento de Audio en Bucle -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="./cancion.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Botón Flotante con estilos forzados -->
+  <button id="music-toggle" onclick="toggleMusic()" style="position: fixed !important; top: 15px !important; right: 15px !important; z-index: 2147483647 !important; width: 50px !important; height: 50px !important; min-width: 50px !important; min-height: 50px !important; border-radius: 50% !important; background: #ffffff !important; border: 2px solid #ff758f !important; font-size: 22px !important; line-height: 1 !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; box-shadow: 0 4px 15px rgba(0,0,0,0.3) !important; padding: 0 !important; margin: 0 !important; visibility: visible !important; opacity: 1 !important;">🎵</button>
+
   <script>
-    const SECRET_KEY = "mi peloncita"; 
+    // === 1. CONFIGURACIÓN ===
+    // NOTA: Si quieres probarlo hoy mismo, pon una hora MAYOR a la actual de tu PC (en formato 24 hrs).
+    // Ejemplo: 23 de Agosto a las 18:00 hrs (6:00 PM)
+    window.TARGET_DATE = new Date(2026, 7, 23, 16, 49, 0).getTime();
+    window.SECRET_KEY = "mi peloncita"; 
 
-    function unlockGift() {
-      const input = document.getElementById("passcode").value.trim().toLowerCase();
-      const error = document.getElementById("error-msg");
+    // Variable para saber si ya se ingresó la contraseña
+window.isUnlocked = false;
 
-      if (input === SECRET_KEY.toLowerCase() || input === "1234") {
-        document.getElementById("lock-screen").style.display = "none";
-        document.getElementById("main-content").style.display = "block";
-        triggerFiesta();
-        startFloatingFlowers();
-        playBackgroundMusic();
-      } else {
-        error.style.display = "block";
+function actualizarReloj() {
+  // Si ya se desbloqueó, no volver a mostrar la pantalla de clave jamás
+  if (window.isUnlocked) return;
+
+  const cScreen = document.getElementById("countdown-screen");
+  const lScreen = document.getElementById("lock-screen");
+
+  const now = Date.now();
+  const diff = window.TARGET_DATE - now;
+
+  if (diff <= 0) {
+    if (cScreen) cScreen.style.display = "none";
+    if (lScreen) lScreen.style.display = "block";
+  } else {
+    if (cScreen) cScreen.style.display = "block";
+    if (lScreen) lScreen.style.display = "none";
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+    const elemD = document.getElementById("days");
+    const elemH = document.getElementById("hours");
+    const elemM = document.getElementById("minutes");
+    const elemS = document.getElementById("seconds");
+
+    if (elemD) elemD.textContent = String(d).padStart(2, '0');
+    if (elemH) elemH.textContent = String(h).padStart(2, '0');
+    if (elemM) elemM.textContent = String(m).padStart(2, '0');
+    if (elemS) elemS.textContent = String(s).padStart(2, '0');
+  }
+}
+
+if (window.timerInterval) clearInterval(window.timerInterval);
+    window.timerInterval = setInterval(actualizarReloj, 1000);
+    actualizarReloj(); // Ejecutar inmediatamente al cargar
+
+function unlockGift() {
+  const inputElem = document.getElementById("passcode");
+  const errorElem = document.getElementById("error-msg");
+  const lScreen = document.getElementById("lock-screen");
+  const cScreen = document.getElementById("countdown-screen");
+  const mContent = document.getElementById("main-content");
+
+  if (!inputElem) return;
+
+  const input = inputElem.value.trim().toLowerCase();
+
+  if (input === window.SECRET_KEY.toLowerCase() || input === "1234") {
+    // 1. Marcar como desbloqueado permanentemente y apagar el reloj
+    window.isUnlocked = true;
+    if (window.timerInterval) clearInterval(window.timerInterval);
+
+    // 2. Ocultar pantallas de bloqueo y contador
+    if (cScreen) cScreen.style.display = "none";
+    if (lScreen) lScreen.style.display = "none";
+    
+    // 3. Mostrar pantalla principal
+    if (mContent) {
+      mContent.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    triggerFiesta();
+    startFloatingFlowers();
+    playBackgroundMusic();
+  } else {
+    if (errorElem) errorElem.style.display = "block";
+  }
+}
+
+    // === 4. EFECTOS VISUALES ===
+    function triggerFiesta() {
+      if (typeof confetti === "function") {
+        confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
       }
     }
 
-    function triggerFiesta() {
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 }
-      });
-    }
-
-    /* Partículas de Flores */
     const flowerIcons = ['🌸', '🌺', '🌷', '✨', '💖'];
     function startFloatingFlowers() {
       setInterval(() => {
@@ -546,23 +643,14 @@
       }, 400);
     }
 
-    /* --- LÓGICA DEL MINIJUEGO 2D (Canvas) --- */
+    // === 5. MINIJUEGO 2D (Canvas) ===
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
     let gameLoopId;
     let score = 0;
     const TARGET_SCORE = 5;
 
-    // Estado del Jugador
-    const player = {
-      x: 185,
-      y: 135,
-      size: 26,
-      speed: 15,
-      icon: "👸" // Personaje inspirado en ella
-    };
-
-    // Ítems a recolectar (recuerdos / cartas)
+    const player = { x: 185, y: 135, size: 26, speed: 15, icon: "👸" };
     let items = [];
     const itemIcons = ["💌", "📸", "💐", "🎁", "✨"];
 
@@ -602,7 +690,6 @@
       checkCollision();
     }
 
-    // Soporte para flechas del teclado / WASD
     window.addEventListener("keydown", (e) => {
       if (document.getElementById("game-screen").style.display !== "block") return;
       if (e.key === "ArrowUp" || e.key === "w") movePlayer(0, -1);
@@ -640,11 +727,9 @@
     }
 
     function gameLoop() {
-      // Limpiar pantalla
       ctx.fillStyle = "#16213e";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Cuadrícula decorativa estilo retro
       ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
       ctx.lineWidth = 1;
       for (let x = 0; x < canvas.width; x += 25) {
@@ -660,7 +745,6 @@
         ctx.stroke();
       }
 
-      // Dibujar Ítems
       items.forEach(item => {
         ctx.font = "20px sans-serif";
         ctx.textAlign = "center";
@@ -668,7 +752,6 @@
         ctx.fillText(item.icon, item.x, item.y);
       });
 
-      // Dibujar Personaje
       ctx.font = "24px sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -677,85 +760,46 @@
       gameLoopId = requestAnimationFrame(gameLoop);
     }
 
+    // === 6. MODAL VER MÁS ===
     function openMoreMessage() {
-  document.getElementById("more-modal").style.display = "flex";
-  if (typeof confetti === "function") {
-    confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
-  }
-}
+      document.getElementById("more-modal").style.display = "flex";
+      if (typeof confetti === "function") {
+        confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+      }
+    }
 
-function closeMoreMessage() {
-  document.getElementById("more-modal").style.display = "none";
-}
+    function closeMoreMessage() {
+      document.getElementById("more-modal").style.display = "none";
+    }
 
-const audio = document.getElementById("bg-music");
-const musicBtn = document.getElementById("music-toggle");
+    // === 7. AUDIO ===
+    function playBackgroundMusic() {
+      const audio = document.getElementById("bg-music");
+      const musicBtn = document.getElementById("music-toggle");
+      
+      if (!audio) return;
+      audio.volume = 0.6;
+      audio.play().catch(err => {
+        console.warn("Autoplay bloqueado:", err);
+        if (musicBtn) musicBtn.innerText = "🔇";
+      });
+    }
 
-function playBackgroundMusic() {
-  const audio = document.getElementById("bg-music");
-  const musicBtn = document.getElementById("music-toggle");
-  
-  if (!audio) return;
-  audio.volume = 0.6;
-  audio.play().catch(err => {
-    console.warn("Autoplay bloqueado por el navegador:", err);
-    if (musicBtn) musicBtn.innerText = "🔇";
-  });
-}
+    function toggleMusic() {
+      const audio = document.getElementById("bg-music");
+      const musicBtn = document.getElementById("music-toggle");
 
-function toggleMusic() {
-  const audio = document.getElementById("bg-music");
-  const musicBtn = document.getElementById("music-toggle");
+      if (!audio) return;
 
-  if (!audio) {
-    console.error("No se encontró el elemento <audio id='bg-music'>");
-    return;
-  }
-
-  if (audio.paused) {
-    audio.play().then(() => {
-      if (musicBtn) musicBtn.innerText = "🎵";
-    }).catch(err => console.log("Error al reproducir audio:", err));
-  } else {
-    audio.pause();
-    if (musicBtn) musicBtn.innerText = "🔇";
-  }
-}
-
+      if (audio.paused) {
+        audio.play().then(() => {
+          if (musicBtn) musicBtn.innerText = "🎵";
+        }).catch(err => console.log("Error al reproducir:", err));
+      } else {
+        audio.pause();
+        if (musicBtn) musicBtn.innerText = "🔇";
+      }
+    }
   </script>
-
-  <!-- Modal de "Ver más" -->
-<div id="more-modal" class="modal-overlay">
-  <div class="modal-content">
-    <div class="modal-scrollable">
-      <h3 style="color: var(--primary-color, #e63946); font-size: 1.4rem; margin-bottom: 15px; text-align: center;">
-        Para Mi Princesa Hermosa 👸🏻💖
-      </h3>
-      
-      <p>
-        Feliz cumpleaños, mi amor. Hoy celebro su vida, su presencia y la dicha inmensa de tenerla a mi lado y en mi vida. Quería recordarte lo increíble y maravillosa mujer que eres. Admiro infinitamente el corazón tan lindo que tienes mi reina, tu fuerza, tu inteligencia y esa luz y esa forma de ser tan suya mi vida que transforma cualquier lugar en un espacio lleno de felicidad estando a su lado. Tienes una magia especial para hacer mejor la vida de quienes te rodeamos y quien no lo sabe ver es que no sabe apreciar lo linda que es mi amor, y cada día a tu lado me reafirma lo afortunado que soy de compartir este camino contigo mi niña hermosa.
-      </p>
-      
-      <p>
-        Desde que forma parte de mi día a día, todo cobró un sentido mucho más profundo y maravilloso. Se ha convertido en mi refugio, en mi tranquilidad y en mi persona favorita del mundo y vida entera para compartir desde los momentos más sencillos hasta los sueños más grandes. Eres indispensable en mi vida y la razón de mis sonrisas más sinceras. No hay un solo día en el que no me sienta agradecido por tu existencia y de estar a su lado mi amor por la manera tan bonita e incondicional en la que me acompaña y amas mi reina hermosa👸🏻💖
-      </p>
-
-      <p>
-        El amor que siento por usted es enorme, leal y crece con cada gesto, con cada risa y con cada mirada. Mi amor por usted mi niña no tiene límites. Deseo de todo corazón que este nuevo año que empiezas te devuelva multiplicado todo el amor, la alegría y la paz que le entregas al mundo y a mí y merece alcanzar cada una de sus metas, celebrar cada uno de sus logros y sentirse siempre tan amada, cuidada y valorada como realmente lo merece mi peloncita preciosa 🥰💘. Feliz cumpleaños, mi vida y gracias por ser tal como eres y por hacerme tan feliz. TE AMO MUCHO MI AMOR 🥰👸🏻💖
-      </p>
-
-    <button class="close-btn" onclick="closeMoreMessage()">Cerrar con amor ❤️</button>
-  </div>
-</div>
-</div>
-
-<!-- Elemento de Audio en Bucle -->
-<audio id="bg-music" loop preload="auto">
-  <source src="./cancion.mp3" type="audio/mpeg">
-</audio>
-
-<!-- Botón Flotante con estilos forzados -->
-<button id="music-toggle" onclick="toggleMusic()" style="position: fixed !important; top: 15px !important; right: 15px !important; z-index: 2147483647 !important; width: 50px !important; height: 50px !important; min-width: 50px !important; min-height: 50px !important; border-radius: 50% !important; background: #ffffff !important; border: 2px solid #ff758f !important; font-size: 22px !important; line-height: 1 !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; box-shadow: 0 4px 15px rgba(0,0,0,0.3) !important; padding: 0 !important; margin: 0 !important; visibility: visible !important; opacity: 1 !important;">🎵</button>
-
 </body>
 </html>
