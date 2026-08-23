@@ -785,21 +785,26 @@ function unlockGift() {
       });
     }
 
-    function toggleMusic() {
-      const audio = document.getElementById("bg-music");
-      const musicBtn = document.getElementById("music-toggle");
+   function toggleMusic() {
+  // Si aún no ha ingresado la contraseña, bloqueamos el botón para que no suene
+  if (!window.isUnlocked) {
+    return;
+  }
 
-      if (!audio) return;
+  const audio = document.getElementById("bg-music");
+  const musicBtn = document.getElementById("music-toggle");
 
-      if (audio.paused) {
-        audio.play().then(() => {
-          if (musicBtn) musicBtn.innerText = "🎵";
-        }).catch(err => console.log("Error al reproducir:", err));
-      } else {
-        audio.pause();
-        if (musicBtn) musicBtn.innerText = "🔇";
-      }
-    }
+  if (!audio) return;
+
+  if (audio.paused) {
+    audio.play().then(() => {
+      if (musicBtn) musicBtn.innerText = "🎵";
+    }).catch(err => console.log("Error al reproducir:", err));
+  } else {
+    audio.pause();
+    if (musicBtn) musicBtn.innerText = "🔇";
+  }
+}
   </script>
 </body>
 </html>
