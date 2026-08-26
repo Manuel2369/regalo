@@ -599,7 +599,7 @@ function unlockGift() {
 
   const input = inputElem.value.trim().toLowerCase();
 
-  if (input === window.SECRET_KEY.toLowerCase() || input === "1234") {
+  if (input === window.SECRET_KEY.toLowerCase() || input === "24-04") {
     // 1. Marcar como desbloqueado permanentemente y apagar el reloj
     window.isUnlocked = true;
     if (window.timerInterval) clearInterval(window.timerInterval);
