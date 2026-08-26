@@ -417,13 +417,13 @@
       <div class="heart-icon">🌸</div>
       <h2 style="color: #e63946; margin-top: 10px; font-size: 1.5rem;">Tengo una sorpresa para ti</h2>
       <p style="color: #666; font-size: 0.95rem; margin-top: 5px;">
-        Ingresa nuestra palabra especial ¡pista! Nuestro primer apodo 🥰:
+        Ingrese la fecha en la que nos conocimos y empezamos hablar 🥰:
       </p>
       <input type="text" id="passcode" placeholder="Escribe aquí..." autofocus />
       <br>
       <button onclick="unlockGift()">Abrir detalle</button>
       <p id="error-msg" style="color: red; font-size: 0.85rem; margin-top: 10px; display: none;">
-        Palabra incorrecta, intenta de nuevo amor ❤️
+        Fecha incorrecta, intenta de nuevo amor ❤️
       </p>
     </section>
 
@@ -544,8 +544,8 @@
     // === 1. CONFIGURACIÓN ===
     // NOTA: Si quieres probarlo hoy mismo, pon una hora MAYOR a la actual de tu PC (en formato 24 hrs).
     // Ejemplo: 23 de Agosto a las 18:00 hrs (6:00 PM)
-    window.TARGET_DATE = new Date(2026, 7, 23, 17, 15, 0).getTime();
-    window.SECRET_KEY = "mi peloncita"; 
+    window.TARGET_DATE = new Date(2026, 7, 26, 0, 0, 0).getTime();
+    window.SECRET_KEY = "24 de abril"; 
 
     // Variable para saber si ya se ingresó la contraseña
 window.isUnlocked = false;
